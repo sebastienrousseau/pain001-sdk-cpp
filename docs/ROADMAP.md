@@ -6,6 +6,12 @@ What may come next, and what would decide it. Nothing here is a
 commitment or has a date; the SDK moves with the pain001 suite, one
 `0.0.x` step at a time. Items are added here before they become work.
 
+## 0.0.92 (this release)
+
+- In lockstep with pain001 0.0.92: CI tests against it once core
+  0.0.92 is on PyPI, and the vendored conformance kit matches its
+  `conformance/`.
+
 ## Done in 0.0.91 (released 2026-11-25)
 
 - In lockstep with pain001 0.0.91: CI tests against it, and the

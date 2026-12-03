@@ -6,6 +6,17 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 advance in `0.0.1` steps in lockstep with the pain001 suite.
 
+## [Unreleased]
+
+In lockstep with pain001 0.0.92. CI moves to the pain001 0.0.92
+server once it is on PyPI.
+
+### Changed
+
+- Version 0.0.92 in every version-bearing file, in lockstep with the
+  pain001 suite; `kSdkVersion`, and so the `User-Agent`, follow.
+- CI actions: `github/codeql-action` 4.39.5, pinned by commit SHA.
+
 ## [0.0.91] - 2026-11-25
 
 In lockstep with pain001 0.0.91. The vendored conformance kit is
