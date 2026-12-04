@@ -6,6 +6,12 @@ What may come next, and what would decide it. Nothing here is a
 commitment or has a date; the SDK moves with the pain001 suite, one
 `0.0.x` step at a time. Items are added here before they become work.
 
+## Done in 0.0.93 (released 2026-12-04)
+
+- In lockstep with pain001 0.0.93: CI tests against it, and the
+  vendored conformance kit is unchanged.
+- `KEYS.asc` trusts the key that signed the v0.0.92 tag.
+
 ## Done in 0.0.92 (released 2026-12-03)
 
 - In lockstep with pain001 0.0.92: CI tests against it, and the

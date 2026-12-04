@@ -6,9 +6,17 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 advance in `0.0.1` steps in lockstep with the pain001 suite.
 
-## [Unreleased]
+## [0.0.93] - 2026-12-04
+
+Release 0.0.93 in lockstep with the pain001 suite. The vendored
+conformance kit is unchanged: core's `conformance/` is identical between
+0.0.92 and 0.0.93. CI runs against the pain001 0.0.93 server, pinned in
+`ci/server-requirements.in`.
 
 ### Changed
+
+- Version 0.0.93 in every version-bearing file, in lockstep with the
+  pain001 suite; `kSdkVersion`, and so the `User-Agent`, follow.
 
 - `KEYS.asc` trusts a third maintainer signing key,
   `SHA256:YW6A305mrqvkDIkp1SY4E3K3kUlgnQx3vm3pSoYfu/0`
