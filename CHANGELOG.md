@@ -6,6 +6,17 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 advance in `0.0.1` steps in lockstep with the pain001 suite.
 
+## [Unreleased]
+
+### Changed
+
+- `KEYS.asc` trusts a third maintainer signing key,
+  `SHA256:YW6A305mrqvkDIkp1SY4E3K3kUlgnQx3vm3pSoYfu/0`
+  (ECDSA P-256, held in Secretive on rousseau-mb-neo). It signed the
+  v0.0.92 tag but was not in the key list at that commit, so
+  `git verify-tag v0.0.92` fails against the `KEYS.asc` the tag points
+  at and succeeds against this one.
+
 ## [0.0.92] - 2026-12-03
 
 Release 0.0.92 in lockstep with the pain001 suite. The vendored

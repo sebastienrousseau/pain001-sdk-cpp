@@ -7,7 +7,7 @@
 
 version = 1
 SPDX-PackageName = "pain001-sdk-cpp"
-SPDX-PackageSupplier = "Sebastien Rousseau <sebastian.rousseau@gmail.com>"
+SPDX-PackageSupplier = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 SPDX-PackageDownloadLocation = "https://github.com/sebastienrousseau/pain001-sdk-cpp"
 
 # Everything in this repository: the copyright holder, and the licence for
@@ -16,7 +16,7 @@ SPDX-PackageDownloadLocation = "https://github.com/sebastienrousseau/pain001-sdk
 [[annotations]]
 path = ["**"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>"
+SPDX-FileCopyrightText = "2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 SPDX-License-Identifier = "Apache-2.0 OR MIT"
 
 # The conformance kit, vendored byte for byte from core, under core's
