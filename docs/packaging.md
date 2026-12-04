@@ -17,12 +17,12 @@ recorded in [ADR 0006](adr/0006-cmake-package-no-registry-yet.md).
 ## Consuming a release
 
 ```sh
-curl -LO https://github.com/sebastienrousseau/pain001-sdk-cpp/releases/download/v0.0.92/pain001-sdk-cpp-0.0.92.tar.gz
-curl -LO https://github.com/sebastienrousseau/pain001-sdk-cpp/releases/download/v0.0.92/SHA256SUMS
+curl -LO https://github.com/sebastienrousseau/pain001-sdk-cpp/releases/download/v0.0.93/pain001-sdk-cpp-0.0.93.tar.gz
+curl -LO https://github.com/sebastienrousseau/pain001-sdk-cpp/releases/download/v0.0.93/SHA256SUMS
 sha256sum --check --ignore-missing SHA256SUMS
-gh attestation verify pain001-sdk-cpp-0.0.92.tar.gz --repo sebastienrousseau/pain001-sdk-cpp
-tar xzf pain001-sdk-cpp-0.0.92.tar.gz
-cmake -S pain001-sdk-cpp-0.0.92 -B build -DCMAKE_BUILD_TYPE=Release
+gh attestation verify pain001-sdk-cpp-0.0.93.tar.gz --repo sebastienrousseau/pain001-sdk-cpp
+tar xzf pain001-sdk-cpp-0.0.93.tar.gz
+cmake -S pain001-sdk-cpp-0.0.93 -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 cmake --install build --prefix /opt/pain001
 ```
@@ -30,7 +30,7 @@ cmake --install build --prefix /opt/pain001
 Then, in the consuming project:
 
 ```cmake
-find_package(pain001_sdk 0.0.92 CONFIG REQUIRED)  # CMAKE_PREFIX_PATH=/opt/pain001
+find_package(pain001_sdk 0.0.93 CONFIG REQUIRED)  # CMAKE_PREFIX_PATH=/opt/pain001
 target_link_libraries(your_app PRIVATE pain001::sdk)
 ```
 

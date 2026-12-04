@@ -20,8 +20,8 @@ tested against `pain001 serve` 0.0.N.
 
 | Version | Status | Supported |
 | :--- | :--- | :--- |
-| `0.0.92` (latest) | Current | ✅ Yes |
-| `0.0.91` | Prior | ❌ No |
+| `0.0.93` (latest) | Current | ✅ Yes |
+| `0.0.92` | Prior | ❌ No |
 | `main` | In development | ✅ Yes |
 
 ## Questions and bugs
