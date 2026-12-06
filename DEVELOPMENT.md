@@ -43,6 +43,7 @@ except vhs and boots to a working `make check`.
 | libFuzzer (`fuzz.yml`) | `make fuzz CXX=clang++ FUZZ_SECONDS=60` (not Apple clang) | Response decoding and error mapping under ASan and UBSan |
 | Markdown, spelling, licences, README shape, links (`docs-lint.yml`) | `npx markdownlint-cli2@0.23.3 "**/*.md"`, `codespell`, `reuse lint`, `scripts/readme-check.sh`, `lychee --offline '**/*.md'` | Style, typos, SPDX on every file, the README template, intra-repo links |
 | Manual (`manual.yml`) | `make docs` | Doxygen with warnings as errors, then `mkdocs build --strict` |
+| Suite Consistency (`suite-consistency.yml`, daily and on dispatch) | `make ecosystem-check` in a pain001 checkout (network) | Every pain001 family publication (signed releases, checksums, registries, images, website) agrees on the suite version |
 | CodeQL (`codeql.yml`), Scorecard (`scorecard.yml`), DCO (`dco.yml`) | none | Static analysis, supply-chain score, `Signed-off-by` on every commit |
 
 `make check` runs the cheap local gate: versions, format, file size,
