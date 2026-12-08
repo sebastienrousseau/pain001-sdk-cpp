@@ -6,17 +6,33 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 advance in `0.0.1` steps in lockstep with the pain001 suite.
 
-## [Unreleased]
+## [0.0.96] - 2026-12-08
+
+Release 0.0.96 in lockstep with the pain001 suite. Nothing changed in
+the client since 0.0.95 beyond the version. The vendored conformance
+kit is unchanged: core's `conformance/` is identical between 0.0.95 and
+0.0.96. CI runs against the pain001 0.0.96 server, pinned in
+`ci/server-requirements.in`.
 
 ### Added
 
 - Suite Consistency (`.github/workflows/suite-consistency.yml`), the
   workflow every other pain001 family repository already carries. It
-  runs the core's ecosystem check, pinned at `0926936` (the pain001
-  0.0.95 release), daily and on dispatch, and fails when a family
+  runs the core's ecosystem check, pinned at `54a865e` (the pain001
+  0.0.96 release), daily and on dispatch, and fails when a family
   publication (signed release, checksums, registry package, image or
   website) is missing or disagrees with the suite version. Rendered by
   pain001's `scripts/render_ecosystem_workflows.py`, not edited here.
+
+### Changed
+
+- Version 0.0.96 in every version-bearing file, in lockstep with the
+  pain001 suite; `kSdkVersion`, and so the `User-Agent`, follow.
+- CI's conformance server moves to pain001[api]==0.0.96; its lock also
+  moves uvicorn 0.54.0 to 0.56.0, since core 0.0.96's `api` extra
+  requires `uvicorn >= 0.55.0`.
+- The docs-lint workflow takes actions/setup-node 7.2.0 (Dependabot
+  #20).
 
 ## [0.0.95] - 2026-12-06
 
