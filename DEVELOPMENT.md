@@ -43,6 +43,7 @@ except vhs and boots to a working `make check`.
 | libFuzzer (`fuzz.yml`) | `make fuzz CXX=clang++ FUZZ_SECONDS=60` (not Apple clang) | Response decoding and error mapping under ASan and UBSan |
 | Markdown, spelling, licences, README shape, links (`docs-lint.yml`) | `npx markdownlint-cli2@0.23.3 "**/*.md"`, `codespell`, `reuse lint`, `scripts/readme-check.sh`, `lychee --offline '**/*.md'` | Style, typos, SPDX on every file, the README template, intra-repo links |
 | Manual (`manual.yml`) | `make docs` | Doxygen with warnings as errors, then `mkdocs build --strict` |
+| Suite Consistency (`suite-consistency.yml`, daily and on dispatch) | `make ecosystem-check` in a pain001 checkout (network) | Every pain001 family publication (signed releases, checksums, registries, images, website) agrees on the suite version |
 | CodeQL (`codeql.yml`), Scorecard (`scorecard.yml`), DCO (`dco.yml`) | none | Static analysis, supply-chain score, `Signed-off-by` on every commit |
 
 `make check` runs the cheap local gate: versions, format, file size,
@@ -108,7 +109,7 @@ pain001 suite ([AGENTS.md](AGENTS.md)). A release is prepared on
    nothing.
 3. **Tag**: the maintainer pushes a signed, annotated tag whose message
    is `pain001-sdk-cpp v<version>`:
-   `git tag -s v0.0.95 -m "pain001-sdk-cpp v0.0.95" && git push origin v0.0.95`.
+   `git tag -s v0.0.96 -m "pain001-sdk-cpp v0.0.96" && git push origin v0.0.96`.
 4. **Release**: the tag triggers `release.yml`. It checks the tag
    message and the version files, runs the tests and the package test,
    builds `pain001-sdk-cpp-<version>.tar.gz` (`git archive`), the

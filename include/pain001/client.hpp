@@ -30,7 +30,7 @@
 namespace pain001 {
 
 /// The SDK version, in lockstep with the pain001 suite.
-inline constexpr std::string_view kSdkVersion = "0.0.95";
+inline constexpr std::string_view kSdkVersion = "0.0.96";
 
 /// The message types the server knows at this SDK version (the openapi
 /// `MessageType` enum). Methods take any string, so a newer server's
