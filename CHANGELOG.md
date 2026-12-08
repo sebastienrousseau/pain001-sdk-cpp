@@ -26,6 +26,11 @@ kit is unchanged: core's `conformance/` is identical between 0.0.95 and
 
 ### Changed
 
+- `KEYS.asc` trusts the maintainer's second Secretive key on
+  rousseau-mbp-m1 (SHA256:E8VFg7zU...), as pain001.com's
+  `.github/allowed_signers` does. Without it, a tag signed with that
+  key fails the release workflow's tag check ("No principal
+  matched"), as pain001-sdk-go's v0.0.96 release did.
 - Version 0.0.96 in every version-bearing file, in lockstep with the
   pain001 suite; `kSdkVersion`, and so the `User-Agent`, follow.
 - CI's conformance server moves to pain001[api]==0.0.96; its lock also
