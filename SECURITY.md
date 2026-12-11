@@ -11,8 +11,8 @@ release of this SDK.
 
 | Version | Status | Receives security fixes? |
 | :--- | :--- | :--- |
-| `0.0.97` (latest) | Current | ✅ Yes |
-| `0.0.96` | Prior | ❌ No |
+| `0.0.98` (latest) | Current | ✅ Yes |
+| `0.0.97` | Prior | ❌ No |
 | `main` | In development | ✅ Yes |
 
 ## Reporting a vulnerability

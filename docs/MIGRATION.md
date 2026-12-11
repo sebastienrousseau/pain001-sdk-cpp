@@ -48,7 +48,7 @@ frameworks (CppRestSDK or Pistache), and collapse `422` row/scheme
 refusals into untyped status exceptions.
 
 1. Link `pain001::sdk` via CMake `FetchContent` or
-   `find_package(pain001_sdk 0.0.97 CONFIG REQUIRED)`.
+   `find_package(pain001_sdk 0.0.98 CONFIG REQUIRED)`.
 2. Include the single public header `#include "pain001/client.hpp"`.
 3. Catch `pain001::GenerationRefused` before `pain001::ApiError` so
    refused payment batches expose `refused.response().validation_errors`
@@ -58,8 +58,8 @@ refusals into untyped status exceptions.
 ## Upgrading between `0.0.x` releases
 
 - Versions advance in `0.0.1` lockstep with the `pain001` suite.
-- Update `GIT_TAG v0.0.97` in `FetchContent_Declare` or
-  `find_package(pain001_sdk 0.0.97 CONFIG REQUIRED)` (`ExactVersion` is
+- Update `GIT_TAG v0.0.98` in `FetchContent_Declare` or
+  `find_package(pain001_sdk 0.0.98 CONFIG REQUIRED)` (`ExactVersion` is
   enforced while pre-`1.0`).
 - The SDK guarantees **source compatibility** checked in CI against the
   previous tag (`scripts/api-check.sh`), not binary ABI stability

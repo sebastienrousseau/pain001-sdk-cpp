@@ -6,6 +6,32 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 advance in `0.0.1` steps in lockstep with the pain001 suite.
 
+## [0.0.98] - 2026-12-11
+
+Release 0.0.98 in lockstep with the pain001 suite. Only `kSdkVersion`
+(`0.0.98`) changed in `include/` and `src/`, so source compatibility
+with `0.0.97` is preserved. The vendored conformance kit is unchanged.
+CI runs against the latest published `pain001` 0.0.97 server
+(`ci/server-requirements.in`).
+
+### Changed
+
+- Version `0.0.98` in `CMakeLists.txt`, `include/pain001/client.hpp`,
+  `CITATION.cff`, `SECURITY.md`, `SUPPORT.md`, `Doxyfile`, `README.md`,
+  `docs/index.md`, `docs/MIGRATION.md`, `docs/packaging.md`,
+  `pkg/VERIFY.md`, `KEYS.asc`, `.github/ISSUE_TEMPLATE/bug_report.yml`,
+  `tests/package/CMakeLists.txt`, `docs/releases/0.0.98.md`, and
+  `releases/v0.0.98.md`.
+- CI's conformance server pin moves from `pain001[api]==0.0.96` to
+  `pain001[api]==0.0.97` in `ci/server-requirements.in` and hash-locked
+  `ci/server-requirements.txt`.
+- `README.md`, `.github/demo.gif` and `scripts/readme-check.sh` enforce
+  the project-specific `cloudcdn.pro/pain001-sdk-cpp` logo and
+  `demo-0.0.98.gif`, list all 14 ecosystem components individually, and
+  include the canonical author copyright line.
+- `.clusterfuzzlite/Dockerfile` updates `oss-fuzz-base/base-builder-rust`
+  to digest `44ed96e` (Dependabot #22).
+
 ## [0.0.97] - 2026-12-11
 
 Release 0.0.97 in lockstep with the pain001 suite. Only `kSdkVersion`
