@@ -11,8 +11,8 @@ release of this SDK.
 
 | Version | Status | Receives security fixes? |
 | :--- | :--- | :--- |
-| `0.0.96` (latest) | Current | ✅ Yes |
-| `0.0.95` | Prior | ❌ No |
+| `0.0.97` (latest) | Current | ✅ Yes |
+| `0.0.96` | Prior | ❌ No |
 | `main` | In development | ✅ Yes |
 
 ## Reporting a vulnerability
@@ -59,16 +59,17 @@ payments itself.
 
 ### Dependency audit
 
-The SDK has one run-time dependency besides libcurl, and no automated
-advisory scan covers them, because none comes from a package registry that an audit tool
-reads:
+`.github/workflows/audit.yml` runs weekly and on every push and pull
+request: OSV-Scanner checks the locked Python requirements in `ci/` and
+`docs/`, and `scripts/osv-check.py` queries the OSV GIT database for
+each pinned CMake `FetchContent` archive:
 
 | Dependency | How it is obtained | How advisories are tracked |
 | :--- | :--- | :--- |
 | libcurl | The system package (`libcurl4-openssl-dev` in CI) | The operating system's security updates; CI installs the current Ubuntu 24.04 package on every run. |
-| nlohmann/json `3.12.0` | Release archive, `URL_HASH SHA256` in `CMakeLists.txt` | By hand: its GitHub security advisories are reviewed before a release or a pin bump. |
-| GoogleTest `1.18.0` (tests only) | Release archive, `URL_HASH SHA256` in `tests/CMakeLists.txt` | By hand, as above; it is never linked into the library. |
-| Google Benchmark `1.10.0` (benchmarks only, off by default) | Release archive, `URL_HASH SHA256` in `benchmarks/CMakeLists.txt` | By hand, as above; it is never linked into the library. |
+| nlohmann/json `3.12.0` | Release archive, `URL_HASH SHA256` in `CMakeLists.txt` | `scripts/osv-check.py` in CI (`audit.yml`) against OSV's GIT database, plus manual review on pin bumps. |
+| GoogleTest `1.18.0` (tests only) | Release archive, `URL_HASH SHA256` in `tests/CMakeLists.txt` | `scripts/osv-check.py` in CI (`audit.yml`); never linked into the library. |
+| Google Benchmark `1.10.0` (benchmarks only, off by default) | Release archive, `URL_HASH SHA256` in `benchmarks/CMakeLists.txt` | `scripts/osv-check.py` in CI (`audit.yml`); never linked into the library. |
 
 Dependabot has no CMake `FetchContent` ecosystem, so it cannot propose
 updates for the two archives; it does track the workflow actions and

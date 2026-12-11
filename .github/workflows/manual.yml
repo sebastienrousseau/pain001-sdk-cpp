@@ -48,10 +48,7 @@ jobs:
         run: make docs
 
       - name: Every page carries the author line
-        run: |
-          missing=$(find site -name '*.html' -not -name 'doxygen_crawl.html' -print0 \
-            | xargs -0 grep -L 'rel="author">Sebastien Rousseau</a>' || true)
-          if [ -n "$missing" ]; then echo "$missing"; exit 1; fi
+        run: ./scripts/check-site-footer.sh site
 
       - name: Upload the site for Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

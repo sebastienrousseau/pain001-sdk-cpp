@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/pain001-sdk-cpp/main/.github/demo.gif" alt="The C++ example program against a local pain001 server: a health check, a pain.001.001.09 file generated from the synthetic credit-transfer CSV and its first lines, then the server refusing a CSV with a bad IBAN" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-sdk-cpp/v1/images/demo-0.0.97.gif" alt="The C++ example program against a local pain001 server: a health check, a pain.001.001.09 file generated from the synthetic credit-transfer CSV and its first lines, then the server refusing a CSV with a bad IBAN" width="100%" />
 </p>
 
 ---
@@ -66,7 +66,7 @@ include(FetchContent)
 FetchContent_Declare(
   pain001_sdk
   GIT_REPOSITORY https://github.com/sebastienrousseau/pain001-sdk-cpp.git
-  GIT_TAG        v0.0.96)
+  GIT_TAG        v0.0.97)
 FetchContent_MakeAvailable(pain001_sdk)
 
 target_link_libraries(your_app PRIVATE pain001::sdk)
@@ -86,18 +86,31 @@ cmake --install build --prefix /opt/pain001
 ```
 
 ```cmake
-find_package(pain001_sdk 0.0.96 CONFIG REQUIRED)  # with CMAKE_PREFIX_PATH=/opt/pain001
+find_package(pain001_sdk 0.0.97 CONFIG REQUIRED)  # with CMAKE_PREFIX_PATH=/opt/pain001
 target_link_libraries(your_app PRIVATE pain001::sdk)
 ```
 
 Each GitHub release carries the source archive, a CycloneDX SBOM,
-`SHA256SUMS` and a build provenance attestation. The first tagged
-release was 0.0.88, in lockstep with the pain001 suite. There is no
-vcpkg or Conan package yet ([`docs/packaging.md`](docs/packaging.md)).
+`SHA256SUMS` and an SLSA Build Level 2 provenance attestation. The first
+tagged release was 0.0.88, in lockstep with the pain001 suite. The SDK
+builds as a static library (`libpain001_sdk.a` by default,
+`BUILD_SHARED_LIBS=ON` optional) under glibc and `musl` C++17
+toolchains; because this repository is a library with no CLI executable,
+it ships no standalone static binary, shell completions, manpage,
+runtime container image, Repology-tracked distribution package, or
+vcpkg/Conan port yet ([`docs/packaging.md`](docs/packaging.md),
+[`pkg/README.md`](pkg/README.md)).
 
 ---
 
 ## Requirements
+
+| Component | Minimum toolchain | CI matrix | Toolchain policy |
+| :--- | :--- | :--- | :--- |
+| C++ compiler | C++17 (`std::optional`, `std::string_view`, `inline constexpr`) | GCC and Clang 18 (ASan + UBSan) on Ubuntu 24.04 | Raising the C++ standard floor is a breaking change announced in `CHANGELOG.md` ([`docs/POLICIES.md`](docs/POLICIES.md)) |
+| Build system | CMake 3.20 (`cmake_minimum_required`) | CMake 3.28 on Ubuntu 24.04 | Raising the CMake floor follows the same breaking-change policy ([`docs/POLICIES.md`](docs/POLICIES.md)) |
+| HTTP & JSON | System `libcurl` + SHA-256-pinned `nlohmann/json` 3.12.0 | `libcurl4-openssl-dev` on Ubuntu 24.04 | Compatible with glibc and `musl` toolchains |
+| pain001 server | `pain001` 0.0.87+ | `pain001[api]==0.0.96` (`ci/server-requirements.in`) | Conformance kit runs against the latest published PyPI server |
 
 - A C++17 compiler and CMake 3.20 or newer
   ([toolchain policy](docs/POLICIES.md)). CI builds with GCC and Clang 18
@@ -369,9 +382,13 @@ protocols and does not follow redirects. Use `https://` for any server
 that is not on loopback, since the API key and payment data travel in the
 request. The API key is checked for CR, LF and NUL so it cannot inject
 headers. Response decoding and error mapping are fuzzed with libFuzzer
-under ASan and UBSan on every pull request, and the seed corpus is
-replayed by ctest on every build. Releases carry SHA256SUMS, a CycloneDX
-SBOM and a build provenance attestation.
+and ClusterFuzzLite under ASan and UBSan on every pull request, and the
+seed corpus is replayed by ctest on every build. OSV-Scanner and
+`scripts/osv-check.py` audit every locked requirement and pinned CMake
+`FetchContent` archive in CI, and `dependency-baseline.json` holds
+dependency counts so additions require review. Signed tag releases carry
+SHA256SUMS, a CycloneDX SBOM and an SLSA Build Level 2 provenance
+attestation.
 
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
@@ -384,9 +401,11 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 [Developer docs](DEVELOPMENT.md) ·
 [Family map](#the-pain001-sdk-cpp-ecosystem)
 
-Also: [Architecture](docs/ARCHITECTURE.md) ·
+Also: [Implementation plan](https://github.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN.md) ·
+[Migration guide](docs/MIGRATION.md) · [Architecture](docs/ARCHITECTURE.md) ·
 [Decision records](docs/adr/README.md) · [Roadmap](docs/ROADMAP.md) ·
-[Packaging](docs/packaging.md) · [Policies](docs/POLICIES.md) ·
+[Packaging](docs/packaging.md) · [Release verification](pkg/VERIFY.md) ·
+[Policies](docs/POLICIES.md) ·
 [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) ·
 [Governance](GOVERNANCE.md) · [Support](SUPPORT.md) ·
 [Conformance kit](conformance/README.md) · [Agent rules](AGENTS.md)

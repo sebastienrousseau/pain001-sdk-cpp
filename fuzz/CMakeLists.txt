@@ -7,13 +7,14 @@
 # Add sanitizers through CMAKE_CXX_FLAGS and CMAKE_EXE_LINKER_FLAGS.
 
 set(PAIN001_SDK_FUZZ_ENGINE "libfuzzer"
-    CACHE STRING "libfuzzer (clang -fsanitize=fuzzer) or standalone (replays files)")
-set_property(CACHE PAIN001_SDK_FUZZ_ENGINE PROPERTY STRINGS libfuzzer standalone)
+    CACHE STRING "libfuzzer (clang -fsanitize=fuzzer), ossfuzz (\$LIB_FUZZING_ENGINE), or standalone")
+set_property(CACHE PAIN001_SDK_FUZZ_ENGINE PROPERTY STRINGS libfuzzer ossfuzz standalone)
 
 if(PAIN001_SDK_FUZZ_ENGINE STREQUAL "libfuzzer")
   target_compile_options(pain001_sdk PRIVATE -fsanitize=fuzzer-no-link)
-elseif(NOT PAIN001_SDK_FUZZ_ENGINE STREQUAL "standalone")
-  message(FATAL_ERROR "PAIN001_SDK_FUZZ_ENGINE must be libfuzzer or standalone")
+elseif(NOT PAIN001_SDK_FUZZ_ENGINE STREQUAL "ossfuzz" AND
+       NOT PAIN001_SDK_FUZZ_ENGINE STREQUAL "standalone")
+  message(FATAL_ERROR "PAIN001_SDK_FUZZ_ENGINE must be libfuzzer, ossfuzz or standalone")
 endif()
 
 foreach(name response error)
@@ -24,6 +25,10 @@ foreach(name response error)
   if(PAIN001_SDK_FUZZ_ENGINE STREQUAL "libfuzzer")
     target_compile_options(${target} PRIVATE -fsanitize=fuzzer)
     target_link_options(${target} PRIVATE -fsanitize=fuzzer)
+    set(replay ${target} -runs=0 ${CMAKE_CURRENT_SOURCE_DIR}/corpus/${name})
+  elseif(PAIN001_SDK_FUZZ_ENGINE STREQUAL "ossfuzz")
+    separate_arguments(oss_fuzz_engine UNIX_COMMAND "$ENV{LIB_FUZZING_ENGINE}")
+    target_link_options(${target} PRIVATE ${oss_fuzz_engine})
     set(replay ${target} -runs=0 ${CMAKE_CURRENT_SOURCE_DIR}/corpus/${name})
   else()
     target_sources(${target} PRIVATE standalone_main.cpp)
