@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# Dependency advisory audit:
+#   1. scripts/sbom.py writes the CycloneDX 1.5 SBOM from the CMake
+#      FetchContent SHA-256 pins.
+#   2. OSV-Scanner (checksum-verified v2.7.1) scans the hash-pinned
+#      Python requirements in ci/server-requirements.txt and
+#      docs/requirements.txt, failing if zero packages are scanned or any
+#      known advisory is reported.
+#   3. scripts/osv-check.py queries the OSV GIT database directly for
+#      each pinned C++ FetchContent release tag (nlohmann/json,
+#      googletest, benchmark), verified by a canary query.
+name: Dependency audit
+
+on:
+  push:
+    branches: [main, "feat/*"]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 4 * * 1" # weekly, Monday 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  osv-scanner:
+    name: OSV-Scanner and CMake FetchContent advisory audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OSV_VERSION: v2.7.1
+      OSV_SHA256: fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install OSV-Scanner (checksum-verified)
+        run: |
+          set -euo pipefail
+          curl -sSfL -o "$RUNNER_TEMP/osv-scanner" \
+            "https://github.com/google/osv-scanner/releases/download/${OSV_VERSION}/osv-scanner_linux_amd64"
+          echo "${OSV_SHA256}  $RUNNER_TEMP/osv-scanner" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/osv-scanner"
+
+      - name: SBOM, OSV-Scanner requirements scan, and CMake pin advisory check
+        run: make audit OSV_SCANNER="$RUNNER_TEMP/osv-scanner"

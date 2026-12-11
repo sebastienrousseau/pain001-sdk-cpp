@@ -28,6 +28,7 @@ BENCH_DIR    ?= build-bench
 BENCH_ARGS   ?=
 DOXYGEN      ?= doxygen
 MKDOCS       ?= mkdocs
+OSV_SCANNER  ?= osv-scanner
 COV_FLAGS     = -fprofile-instr-generate -fcoverage-mapping
 LLVM_COV     ?= $(shell command -v llvm-cov 2>/dev/null || xcrun --find llvm-cov 2>/dev/null)
 LLVM_PROFDATA ?= $(shell command -v llvm-profdata 2>/dev/null || xcrun --find llvm-profdata 2>/dev/null)
@@ -35,9 +36,9 @@ LLVM_PROFDATA ?= $(shell command -v llvm-profdata 2>/dev/null || xcrun --find ll
 SOURCES = $(shell find include src tests examples fuzz benchmarks -type f \( -name '*.cpp' -o -name '*.hpp' \) | sort)
 TIDY_SOURCES = $(shell find src tests examples fuzz benchmarks -type f -name '*.cpp' | sort)
 
-.PHONY: check configure build test conformance examples bench regression docs demo fuzz format format-check filesize versions complexity coverage package-test tidy clean
+.PHONY: check configure build test conformance examples bench regression docs demo fuzz format format-check filesize versions dependency-check readme-check reproducible sbom audit complexity coverage package-test tidy clean
 
-check: versions format-check filesize complexity build test tidy
+check: versions dependency-check readme-check format-check filesize complexity build test tidy
 
 configure:
 	$(CMAKE) -S . -B $(BUILD_DIR) -DCMAKE_BUILD_TYPE=$(BUILD_TYPE) \
@@ -86,6 +87,7 @@ docs:
 	rm -rf docs/api
 	$(DOXYGEN) Doxyfile
 	$(MKDOCS) build --strict
+	./scripts/check-site-footer.sh site
 
 # libFuzzer with ASan and UBSan, FUZZ_SECONDS per target. New inputs go
 # to $(FUZZ_DIR)/corpus, crash reproducers to $(FUZZ_DIR)/artifacts.
@@ -168,6 +170,28 @@ filesize:
 versions:
 	./scripts/verify-release-versions
 
+dependency-check:
+	python3 -I scripts/dependency-gate.py
+
+readme-check:
+	./scripts/readme-check.sh
+
+reproducible:
+	./scripts/check-reproducible.sh
+
+sbom:
+	@mkdir -p build-audit
+	@ver="$$(sed -n 's/^project(pain001_sdk VERSION \([0-9.]*\) .*/\1/p' CMakeLists.txt)"; \
+	python3 scripts/sbom.py "$$ver" > build-audit/bom.cdx.json
+
+audit: sbom
+	@mkdir -p build-audit
+	@$(OSV_SCANNER) scan source -L ci/server-requirements.txt -L docs/requirements.txt > build-audit/osv.txt 2>&1; rc=$$?; \
+	cat build-audit/osv.txt; \
+	grep -Eq 'found [1-9][0-9]* packages' build-audit/osv.txt || { echo "audit: no packages scanned" >&2; exit 1; }; \
+	test "$$rc" -eq 0
+	python3 scripts/osv-check.py
+
 # Cyclomatic 10, cognitive 15, Halstead difficulty 30, 60 lines per
 # function (rust-code-analysis-cli 0.0.25; CI always has it).
 complexity:
@@ -181,4 +205,4 @@ tidy: configure
 	else echo "$(CLANG_TIDY) not found: clang-tidy skipped (CI runs it)"; fi
 
 clean:
-	rm -rf $(BUILD_DIR) $(FUZZ_DIR) $(COV_DIR) $(PKG_DIR) $(BENCH_DIR) build-demo build-api docs/api site
+	rm -rf $(BUILD_DIR) $(FUZZ_DIR) $(COV_DIR) $(PKG_DIR) $(BENCH_DIR) build-demo build-api build-audit docs/api site

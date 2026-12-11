@@ -6,6 +6,44 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 advance in `0.0.1` steps in lockstep with the pain001 suite.
 
+## [0.0.97] - 2026-12-11
+
+Release 0.0.97 in lockstep with the pain001 suite. Only `kSdkVersion`
+(`0.0.97`) changed in `include/` and `src/`, so source compatibility
+with 0.0.96 is preserved. CI runs against the latest published `pain001`
+0.0.96 server (`ci/server-requirements.in`).
+
+### Added
+
+- Tier L3 compliance manifest (`.compliance.yml`), Unix `PREFIX`/`DESTDIR`
+  install contract (`GNUmakefile`), `pkg/` distribution and SLSA
+  verification guides (`pkg/README.md`, `pkg/VERIFY.md`), and
+  [`docs/MIGRATION.md`](docs/MIGRATION.md).
+- ClusterFuzzLite PR fuzzing (`.clusterfuzzlite/`, `ossfuzz` engine mode
+  in `fuzz/CMakeLists.txt`, and `.github/workflows/cflite-pr.yml`) in
+  `code-change` mode over `response_fuzzer` and `error_fuzzer`.
+- Dependency advisory auditing (`.github/workflows/audit.yml` with
+  checksum-verified OSV-Scanner v2.7.1 and `scripts/osv-check.py` over
+  every pinned CMake `FetchContent` release tag), plus a committed
+  dependency baseline (`dependency-baseline.json` and
+  `scripts/dependency-gate.py`).
+- Reproducible static-library and archive verification
+  (`make reproducible` and `scripts/check-reproducible.sh`), README Quick
+  Start C++ compile verification (`scripts/readme-snippets.sh`), manual
+  footer verification (`scripts/check-site-footer.sh`), and a CI
+  `.devcontainer` Docker build smoke job.
+
+### Changed
+
+- Version `0.0.97` in `CMakeLists.txt`, `include/pain001/client.hpp`,
+  `CITATION.cff`, `SECURITY.md`, `SUPPORT.md`, `Doxyfile`, `README.md`,
+  `docs/index.md`, `docs/packaging.md`, `KEYS.asc`,
+  `.github/ISSUE_TEMPLATE/bug_report.yml`, `tests/package/CMakeLists.txt`,
+  and `docs/releases/0.0.97.md`.
+- `README.md` serves the visual demo GIF from `cloudcdn.pro`, adds the
+  minimum-toolchain policy matrix in `## Requirements`, and links the
+  family implementation plan and migration guide.
+
 ## [0.0.96] - 2026-12-08
 
 Release 0.0.96 in lockstep with the pain001 suite. Nothing changed in

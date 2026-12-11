@@ -45,6 +45,12 @@ jobs:
       - name: Version files agree
         run: make versions
 
+      - name: Dependency baseline agrees
+        run: make dependency-check
+
+      - name: README template and install snippet check
+        run: make readme-check
+
       - name: Shell scripts (shellcheck)
         run: shellcheck scripts/*.sh scripts/verify-release-versions
 
@@ -119,6 +125,15 @@ jobs:
 
       - name: Install to a prefix, build and run a consumer against it
         run: make package-test
+
+      - name: GNUmakefile DESTDIR install smoke check
+        run: make -f GNUmakefile install-smoke
+
+      - name: Reproducible static-library and archive verification
+        run: make reproducible
+
+      - name: Compile README Quick Start C++ snippet
+        run: scripts/readme-snippets.sh --compile-only build-package/sdk
 
   coverage:
     name: Coverage (100% line and branch)
@@ -234,7 +249,7 @@ jobs:
         run: make regression CLANG_FORMAT=clang-format-18 CLANG_TIDY=clang-tidy-18
 
   api:
-    name: API breakage against the last tag
+    name: API breakage and semver-check against the last tag (abi-compliance-checker apidiff)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -277,3 +292,17 @@ jobs:
           path: build-api/
           if-no-files-found: ignore
           retention-days: 14
+
+  devcontainer:
+    name: Devcontainer image smoke build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify devcontainer base image with docker build
+        run: |
+          set -euo pipefail
+          img="$(python3 -I -c 'import json, re, pathlib; raw = re.sub(r"(?m)^\s*//.*$", "", pathlib.Path(".devcontainer/devcontainer.json").read_text()); print(json.loads(raw)["image"])')"
+          printf 'FROM %s\nRUN cmake --version\n' "$img" | docker build -t pain001-sdk-cpp-devcontainer -

@@ -9,20 +9,22 @@ recorded in [ADR 0006](adr/0006-cmake-package-no-registry-yet.md).
 
 | Channel | Status |
 | :--- | :--- |
-| GitHub release (`v0.0.88` onwards) | A source archive `pain001-sdk-cpp-<version>.tar.gz`, a CycloneDX SBOM, `SHA256SUMS`, and a build provenance attestation |
-| Installed CMake package | `cmake --install` exports `pain001::sdk` for `find_package(pain001_sdk <version> CONFIG)` |
+| GitHub release (`v0.0.88` onwards) | A source archive `pain001-sdk-cpp-<version>.tar.gz`, a CycloneDX SBOM, `SHA256SUMS`, and an SLSA Build Level 2 provenance attestation |
+| Installed CMake package | `cmake --install` (and `GNUmakefile` `PREFIX`/`DESTDIR`) exports `pain001::sdk` for `find_package(pain001_sdk <version> CONFIG)` |
+| Static library and `musl` toolchains | Builds `libpain001_sdk.a` by default (`BUILD_SHARED_LIBS=ON` optional), compatible with glibc and `musl` C++17 toolchains; ships no standalone static binary executable because this repository is a library |
 | Package registry (vcpkg, Conan) | **None yet.** Submitting a port is a later decision ([roadmap](ROADMAP.md)); C++ has no single registry, and each needs its maintainers' review |
-| Distribution packages (deb, rpm, Homebrew, Nix) | **Not provided.** The SDK is a small static library consumed by C++ projects that build from source; no distribution has asked for it. The notes below are for one that does |
+| Container image | **Not published.** This repository is a C++ library, not a daemon (`.devcontainer/` and `.clusterfuzzlite/` are development and fuzzing images only) |
+| Distribution packages (deb, rpm, Homebrew, Nix) and Repology | **Not provided.** The SDK is a small static library consumed by C++ projects that build from source, so no distribution package or Repology tracking exists, and no shell completions or manpage are generated because there is no CLI executable |
 
 ## Consuming a release
 
 ```sh
-curl -LO https://github.com/sebastienrousseau/pain001-sdk-cpp/releases/download/v0.0.96/pain001-sdk-cpp-0.0.96.tar.gz
-curl -LO https://github.com/sebastienrousseau/pain001-sdk-cpp/releases/download/v0.0.96/SHA256SUMS
+curl -LO https://github.com/sebastienrousseau/pain001-sdk-cpp/releases/download/v0.0.97/pain001-sdk-cpp-0.0.97.tar.gz
+curl -LO https://github.com/sebastienrousseau/pain001-sdk-cpp/releases/download/v0.0.97/SHA256SUMS
 sha256sum --check --ignore-missing SHA256SUMS
-gh attestation verify pain001-sdk-cpp-0.0.96.tar.gz --repo sebastienrousseau/pain001-sdk-cpp
-tar xzf pain001-sdk-cpp-0.0.96.tar.gz
-cmake -S pain001-sdk-cpp-0.0.96 -B build -DCMAKE_BUILD_TYPE=Release
+gh attestation verify pain001-sdk-cpp-0.0.97.tar.gz --repo sebastienrousseau/pain001-sdk-cpp
+tar xzf pain001-sdk-cpp-0.0.97.tar.gz
+cmake -S pain001-sdk-cpp-0.0.97 -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 cmake --install build --prefix /opt/pain001
 ```
@@ -30,7 +32,7 @@ cmake --install build --prefix /opt/pain001
 Then, in the consuming project:
 
 ```cmake
-find_package(pain001_sdk 0.0.96 CONFIG REQUIRED)  # CMAKE_PREFIX_PATH=/opt/pain001
+find_package(pain001_sdk 0.0.97 CONFIG REQUIRED)  # CMAKE_PREFIX_PATH=/opt/pain001
 target_link_libraries(your_app PRIVATE pain001::sdk)
 ```
 
@@ -60,5 +62,10 @@ change the API ([ADR 0005](adr/0005-source-compatibility-not-abi-stability.md)).
 - **Tests.** `ctest` runs the unit tests with no network beyond
   127.0.0.1 (a scripted loopback server). The conformance and live
   tests skip unless `PAIN001_BASE_URL` names a running `pain001 serve`.
+- **Reproducible builds.** `make reproducible` builds the release source
+  archive and `libpain001_sdk.a` twice in distinct build directories
+  under a fixed `SOURCE_DATE_EPOCH` with `-ffile-prefix-map` and
+  `ZERO_AR_DATE=1`, failing CI on any SHA-256 mismatch.
 - **Signatures.** Release tags are SSH-signed; `KEYS.asc` lists the
-  allowed signers and says how to run `git verify-tag`.
+  allowed signers and says how to run `git verify-tag` (see
+  [`pkg/VERIFY.md`](https://github.com/sebastienrousseau/pain001-sdk-cpp/blob/main/pkg/VERIFY.md)).
