@@ -194,7 +194,7 @@ runs it in CI against a live server, so they agree on behaviour.
 | [`pain001-sdk-java`][java] | Typed Java client for the REST API | Call the REST API from JVM applications |
 | [`pain001-sdk-rust`][rust] | Typed Rust client for the REST API | Call the REST API from Rust programs |
 | [`pain001-sdk-dotnet`][dotnet] | Typed .NET client for the REST API | Call the REST API from .NET applications |
-| **`pain001-sdk-cpp`** | **Typed C++17 client for the REST API** | **Call the REST API from C++ programs** |
+| **[`pain001-sdk-cpp`](https://github.com/sebastienrousseau/pain001-sdk-cpp)** | **Typed C++17 client for the REST API** | **Call the REST API from C++ programs** |
 
 ---
 
