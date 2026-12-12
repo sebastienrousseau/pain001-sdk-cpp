@@ -12,7 +12,7 @@ SLSA Build Level 2 provenance attestations.
 git clone https://github.com/sebastienrousseau/pain001-sdk-cpp
 cd pain001-sdk-cpp
 git config gpg.ssh.allowedSignersFile KEYS.asc
-git verify-tag v0.0.97
+git verify-tag v0.0.98
 ```
 
 `KEYS.asc` is in OpenSSH `allowed-signers` format; its git history is the
@@ -21,24 +21,24 @@ trust log.
 ## 2. Verify the release archive and CycloneDX SBOM checksums
 
 ```sh
-gh release download v0.0.97 --repo sebastienrousseau/pain001-sdk-cpp
+gh release download v0.0.98 --repo sebastienrousseau/pain001-sdk-cpp
 sha256sum -c SHA256SUMS
 ```
 
 ## 3. Verify SLSA build provenance
 
 ```sh
-gh attestation verify pain001-sdk-cpp-0.0.97.tar.gz \
+gh attestation verify pain001-sdk-cpp-0.0.98.tar.gz \
   --repo sebastienrousseau/pain001-sdk-cpp
-gh attestation verify pain001-sdk-cpp-0.0.97.cdx.json \
+gh attestation verify pain001-sdk-cpp-0.0.98.cdx.json \
   --repo sebastienrousseau/pain001-sdk-cpp
 ```
 
 ## 4. Build and install from the verified archive
 
 ```sh
-tar xzf pain001-sdk-cpp-0.0.97.tar.gz
-cmake -S pain001-sdk-cpp-0.0.97 -B build -DCMAKE_BUILD_TYPE=Release
+tar xzf pain001-sdk-cpp-0.0.98.tar.gz
+cmake -S pain001-sdk-cpp-0.0.98 -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 cmake --install build --prefix /opt/pain001
 ```

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="https://cloudcdn.pro/pain001/v1/logos/pain001.svg" alt="pain001-sdk-cpp logo" width="128" />
+  <img src="https://cloudcdn.pro/pain001-sdk-cpp/v1/logos/pain001-sdk-cpp.svg" alt="pain001-sdk-cpp logo" width="128" />
 </p>
 
 <h1 align="center">pain001-sdk-cpp</h1>
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/pain001-sdk-cpp/v1/images/demo-0.0.97.gif" alt="The C++ example program against a local pain001 server: a health check, a pain.001.001.09 file generated from the synthetic credit-transfer CSV and its first lines, then the server refusing a CSV with a bad IBAN" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-sdk-cpp/v1/images/demo-0.0.98.gif" alt="The C++ example program against a local pain001 server: a health check, a pain.001.001.09 file generated from the synthetic credit-transfer CSV and its first lines, then the server refusing a CSV with a bad IBAN" width="100%" />
 </p>
 
 ---
@@ -66,7 +66,7 @@ include(FetchContent)
 FetchContent_Declare(
   pain001_sdk
   GIT_REPOSITORY https://github.com/sebastienrousseau/pain001-sdk-cpp.git
-  GIT_TAG        v0.0.97)
+  GIT_TAG        v0.0.98)
 FetchContent_MakeAvailable(pain001_sdk)
 
 target_link_libraries(your_app PRIVATE pain001::sdk)
@@ -86,7 +86,7 @@ cmake --install build --prefix /opt/pain001
 ```
 
 ```cmake
-find_package(pain001_sdk 0.0.97 CONFIG REQUIRED)  # with CMAKE_PREFIX_PATH=/opt/pain001
+find_package(pain001_sdk 0.0.98 CONFIG REQUIRED)  # with CMAKE_PREFIX_PATH=/opt/pain001
 target_link_libraries(your_app PRIVATE pain001::sdk)
 ```
 
@@ -110,7 +110,7 @@ vcpkg/Conan port yet ([`docs/packaging.md`](docs/packaging.md),
 | C++ compiler | C++17 (`std::optional`, `std::string_view`, `inline constexpr`) | GCC and Clang 18 (ASan + UBSan) on Ubuntu 24.04 | Raising the C++ standard floor is a breaking change announced in `CHANGELOG.md` ([`docs/POLICIES.md`](docs/POLICIES.md)) |
 | Build system | CMake 3.20 (`cmake_minimum_required`) | CMake 3.28 on Ubuntu 24.04 | Raising the CMake floor follows the same breaking-change policy ([`docs/POLICIES.md`](docs/POLICIES.md)) |
 | HTTP & JSON | System `libcurl` + SHA-256-pinned `nlohmann/json` 3.12.0 | `libcurl4-openssl-dev` on Ubuntu 24.04 | Compatible with glibc and `musl` toolchains |
-| pain001 server | `pain001` 0.0.87+ | `pain001[api]==0.0.96` (`ci/server-requirements.in`) | Conformance kit runs against the latest published PyPI server |
+| pain001 server | `pain001` 0.0.87+ | `pain001[api]==0.0.97` (`ci/server-requirements.in`) | Conformance kit runs against the latest published PyPI server |
 
 - A C++17 compiler and CMake 3.20 or newer
   ([toolchain policy](docs/POLICIES.md)). CI builds with GCC and Clang 18
@@ -181,12 +181,20 @@ runs it in CI against a live server, so they agree on behaviour.
 
 | Component | Purpose | Use case |
 | :--- | :--- | :--- |
-| [`pain001`][core] | Generates and validates ISO 20022 payment files; `pain001 serve` is the REST API this SDK calls | The engine behind every SDK |
-| **`pain001-sdk-cpp`** | Typed C++17 client for the REST API | C++ services and desktop tools that produce payment files |
-| [`pain001-sdk-go`][go], [`-java`][java], [`-rust`][rust], [`-dotnet`][dotnet] | The same client surface in Go, Java, Rust and .NET | Other languages, same behaviour |
-| [`pain001-mcp`][mcp] | MCP server exposing pain001 validation, generation and inspection | Agent workflows over payment files |
-| [`pain001-lsp`][lsp] | Language server for pain001 input files | Editor support |
-| Conformance kit (`conformance/`) | Requests every SDK sends and what each response must satisfy | Proving an SDK against the server it targets |
+| [`pain001`][core] | Generation, validation, CLI and REST API (`pain001 serve`) | The engine behind every SDK |
+| [`pain001-mcp`][mcp] | Model Context Protocol server | Agent tools for payment data |
+| [`pain001-lsp`][lsp] | Language Server Protocol server | Editor diagnostics for payment data |
+| [`pain001-loader-mt101`][mt101] | SWIFT MT101 loader plugin | Convert supported MT101 inputs |
+| [`pain001-loader-xlsx`][xlsx] | Excel loader plugin | Read `.xlsx` and `.xlsm` payment inputs |
+| [`pain001-mockbank`][mockbank] | Synthetic SFTP bank-response test service | Generate pain.002 replies in integration tests |
+| [`pain001-plugin-template`][template] | Cookiecutter plugin scaffold | Develop an external loader or validator |
+| [`pain001-fast`][fast] | Experimental native validation extension | Optional IBAN, BIC and character-set helpers |
+| [`pain001.com`][site] | Website and browser demo | Browse documentation and try the library |
+| [`pain001-sdk-go`][go] | Typed Go client for the REST API | Call the REST API from Go services |
+| [`pain001-sdk-java`][java] | Typed Java client for the REST API | Call the REST API from JVM applications |
+| [`pain001-sdk-rust`][rust] | Typed Rust client for the REST API | Call the REST API from Rust programs |
+| [`pain001-sdk-dotnet`][dotnet] | Typed .NET client for the REST API | Call the REST API from .NET applications |
+| **[`pain001-sdk-cpp`](https://github.com/sebastienrousseau/pain001-sdk-cpp)** | **Typed C++17 client for the REST API** | **Call the REST API from C++ programs** |
 
 ---
 
@@ -441,6 +449,8 @@ at your option. Dependencies keep their own licences: nlohmann/json
 (MIT), libcurl (curl licence), and, for the tests and benchmarks only,
 GoogleTest (BSD-3-Clause) and Google Benchmark (Apache-2.0).
 
+Copyright &copy; 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>.
+
 [core]: https://github.com/sebastienrousseau/pain001
 [go]: https://github.com/sebastienrousseau/pain001-sdk-go
 [java]: https://github.com/sebastienrousseau/pain001-sdk-java
@@ -448,3 +458,9 @@ GoogleTest (BSD-3-Clause) and Google Benchmark (Apache-2.0).
 [dotnet]: https://github.com/sebastienrousseau/pain001-sdk-dotnet
 [mcp]: https://github.com/sebastienrousseau/pain001-mcp
 [lsp]: https://github.com/sebastienrousseau/pain001-lsp
+[mt101]: https://github.com/sebastienrousseau/pain001-loader-mt101
+[xlsx]: https://github.com/sebastienrousseau/pain001-loader-xlsx
+[mockbank]: https://github.com/sebastienrousseau/pain001-mockbank
+[template]: https://github.com/sebastienrousseau/pain001-plugin-template
+[fast]: https://github.com/sebastienrousseau/pain001-fast
+[site]: https://pain001.com
