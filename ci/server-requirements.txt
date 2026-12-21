@@ -346,10 +346,10 @@ opentelemetry-api==1.45.2 \
     # via
     #   fastapi
     #   pain001
-pain001==0.0.97 \
-    --hash=sha256:344b5119524a384e2f94cfdfb2c83be3d226447aea5d381df61456a4a6c3c376 \
-    --hash=sha256:34c21a3d1213a69bd7f4627bb31f774313da805590952ea376f2fc37e42b2930
-    # via -r ci/server-requirements.in
+pain001[api]==0.0.98 \
+    --hash=sha256:99fc836818b207c1ff848920304768534aee990f5b8cc2b5dc070571bda4f662 \
+    --hash=sha256:9d3442a83f7d81b6d29a3dc4d0036ae1cb9d9df4be36f3473ce54f5d3b2832fd
+    # via -r server-requirements.in
 pydantic==2.14.3 \
     --hash=sha256:1054f237f4d4733e5a30e1e2333bd33a2004ab9ab1510bd053a9a31bb48e232d \
     --hash=sha256:3f7b347782ab7e4cf4c798496ae3a82787d9f21ec12676a9c564355eeef8daa8
@@ -733,13 +733,10 @@ typing-extensions==4.16.0 \
     --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 \
     --hash=sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5
     # via
-    #   anyio
     #   fastapi
     #   opentelemetry-api
     #   pydantic
     #   pydantic-core
-    #   referencing
-    #   starlette
     #   typing-inspection
 typing-inspection==0.4.5 \
     --hash=sha256:7f16c411e7930dc79596d42ab44672a3fe5f60eb34b781a1647e7872363120c7 \
@@ -747,7 +744,7 @@ typing-inspection==0.4.5 \
     # via
     #   fastapi
     #   pydantic
-uvicorn==0.56.0 \
+uvicorn[standard]==0.56.0 \
     --hash=sha256:060a22a20146effda0dc29a84b500504a5645f357b796f2e53c075b39c3ca440 \
     --hash=sha256:978b4f27e7959078085df9213cc290aa1e3eb03de47dbee9dc3522dbd861827d
     # via pain001
